@@ -42,8 +42,12 @@ df["junction_control"] = df["junction_control"].replace("Not applicable (not at 
 
 DROP_VALIDATION_ONLY = ["n_casualties_actual", "n_vehicles_actual"] # This was used to validate the derived casualty/vehicle counts, but is not a predictor itself.
 DROP_LEAKAGE = ["worst_casualty_severity", "collision_severity"]  # collision_severity retained separately as the source of severity_class, not as a predictor.
-DROP_REDUNDANT = ["mean_casualty_age", "max_driver_age"]  # we keep child/elderly counts + min_driver_age instead
+DROP_REDUNDANT = ["mean_casualty_age", "max_driver_age"]  # we keep min_driver_age instead
 DROP_DEMOGRAPHIC = ["n_male_casualties", "n_female_casualties", "n_male_drivers", "n_female_drivers"]
+DROP_CASUALTY_DERIVED = [
+    "number_of_casualties", "n_pedestrian_casualties", "n_cyclist_casualties",
+    "n_child_casualties", "n_elderly_casualties", "any_pedestrian_crossing_road",
+]
 DROP_NEAR_CONSTANT = ["police_force"]  
 DROP_RAW_GEOGRAPHIC_IDENTIFIERS = [
     "location_easting_osgr", "location_northing_osgr",
@@ -59,7 +63,7 @@ DROP_RAW_GEOGRAPHIC_IDENTIFIERS = [
 DROP_OTHER = ["collision_year", "date", "time"] # will be dropped later.
 
 ALL_DROPS = (DROP_VALIDATION_ONLY + DROP_LEAKAGE + DROP_REDUNDANT + DROP_DEMOGRAPHIC +
-             DROP_NEAR_CONSTANT + DROP_RAW_GEOGRAPHIC_IDENTIFIERS + DROP_OTHER)
+             DROP_CASUALTY_DERIVED + DROP_NEAR_CONSTANT + DROP_RAW_GEOGRAPHIC_IDENTIFIERS + DROP_OTHER)
 
 
 # 4. Temporal feature derivation (before dropping date/time)
@@ -92,10 +96,8 @@ BEHAVIOURAL_AND_COLLISION_CIRCUMSTANCES = [   # vehicle manoeuvre and collision 
     "any_hit_object_in_carriageway", "any_hit_object_off_carriageway",
     "any_vehicle_left_carriageway",
 ]
-CASUALTY_VEHICLE_COMPOSITION = [
-    "number_of_vehicles", "number_of_casualties", "n_pedestrian_casualties",
-    "any_pedestrian_crossing_road", "n_cyclist_casualties", "n_child_casualties", "n_elderly_casualties",
-    "n_pedal_cycles", "n_motorcycles", "n_cars", "n_goods_vehicles", "n_buses",
+VEHICLE_COMPOSITION = [
+    "number_of_vehicles", "n_pedal_cycles", "n_motorcycles", "n_cars", "n_goods_vehicles", "n_buses",
     "n_escooters", "min_driver_age",
 ]
 

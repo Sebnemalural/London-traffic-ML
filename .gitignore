@@ -3,3 +3,5 @@
 !*.py
 !.gitignore
 .venv/
+!requirements.txt
+!data_dictionary.md
